@@ -1,0 +1,173 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+        <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+        <div class="nav-links">
+            <a routerLink="/">Početna</a>
+            <a routerLink="/login">Prijava</a>
+            <a routerLink="/register">Registracija</a>
+        </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija (zajednička za sve stranice) -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+   <!-- Glavni sadržaj -->
+    <main class="main-content">
+        <section class="stats-section">
+            <h2 class="stats-title">Statistika</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="stat-number">{{ukBrVikendica}}</div>
+                    <div class="stat-label">Ukupno vikendica</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-number">{{ukBrVlasnika}}</div>
+                    <div class="stat-label">Vlasnika</div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="stat-number">{{ukBrTurista}}</div>
+                    <div class="stat-label">Turista</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <div class="stat-number">{{rez24h}}</div>
+                    <div class="stat-label">Rezervacije (24h)</div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <div class="stat-number">{{rez7d}}</div>
+                    <div class="stat-label">Rezervacije (7 dana)</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+                    <div class="stat-number">{{rez30d}}</div>
+                    <div class="stat-label">Rezervacije (30 dana)</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <div class="table-container">
+                <h2 class="table-title">Vikendice</h2>
+                <div class="sorting-controls">
+                    <div class="sorting-section">
+                        <label for="sort-column">Sortiraj po:</label>
+                        <select id="sort-column" [(ngModel)]="sortKolona">
+                        <option value="naziv">Naziv</option>
+                        <option value="mesto">Mesto</option>
+                        <option value="letnjaCena">Letnja cena</option>
+                        <option value="zimskaCena">Zimska cena</option>
+                        </select>
+                    </div>
+                    
+                    <div class="sorting-section">
+                        <label for="sort-direction">Nacin sortiranja:</label>
+                        <select id="sort-direction" [(ngModel)]="sortVrsta">
+                        <option value="neopadajuce">Neopadajuce</option>
+                        <option value="nerastuce">Nerastuce</option>
+                        </select>
+                    </div>
+                    
+                    <button class="sort-btn" (click)="sortiraj()">Sortiraj</button>
+
+                    <div class="search-section">
+                        <label for="search-naziv">Pretraga po nazivu:</label>
+                        <input id="search-naziv" type="text" [(ngModel)]="searchNaziv" 
+                            placeholder="Unesi naziv vikendice">
+                    </div>
+                    
+                    <div class="search-section">
+                        <label for="search-mesto">Pretraga po mestu:</label>
+                        <input id="search-mesto" type="text" [(ngModel)]="searchMesto" placeholder="Unesi mesto">
+                    </div>
+                    
+                    <button class="search-btn" (click)="pretrazi()">Pretraži</button>
+
+                </div>
+
+                <table class="user-table">
+                    <thead>
+                    <tr>
+                    <th>Vikendica</th>
+                    <th>Mesto</th>
+                    <th>Usluge</th>
+                    <th>Zimska cena (RSD)</th>
+                    <th>Letnja cena (RSD)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let v of vikendice">
+                        <td>{{v.naziv}}</td>
+                        <td>{{v.mesto}}</td>
+                        <td>{{v.usluge}}</td>
+                        <td>{{v.zimskaCena}}</td>
+                        <td>{{v.letnjaCena}}</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+        </section>
+        
+    </main>
+
+   <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+

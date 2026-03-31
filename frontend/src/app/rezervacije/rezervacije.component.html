@@ -1,0 +1,201 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+          <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+          <div class="nav-links">
+              <a routerLink="/profil">Profil</a>
+              <a routerLink="/vikendice" *ngIf="korisnik.tip === 'turista'">Vikendice</a>
+              <a routerLink="/vikendice" *ngIf="korisnik.tip === 'vlasnik'">Moje vikendice</a>
+              <a routerLink="/rezervacije">Rezervacije</a>
+              <a routerLink="/statistika" *ngIf="korisnik.tip === 'vlasnik'">Statistika</a>
+              <a routerLink="/promena-lozinke">Promena lozinke</a>
+              <button (click)="logout()" class="btn-logout">Odjavi se</button>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija (zajednička za sve stranice) -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- Glavni sadržaj - TURISTA -->
+  <main class="main-content" id="app" *ngIf="korisnik.tip === 'turista'">
+    <section class="table-section">
+        <div class="table-container">
+            <h2 class="table-title">Aktuelne rezervacije</h2>
+            <table class="user-table">
+                <thead>
+                <tr>
+                    <th>Datum pocetka rezervacije</th>
+                    <th>Datum kraja rezervacije</th>
+                    <th>Vikendica</th>
+                    <th>Mesto</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let v of vikendice">
+                    <tr *ngFor="let r of mojeRezervacije">
+                        <td *ngIf="r.datumKraja > danas && v.idV === r.vikendica">{{r.datumPocetka | date:'dd.MM.yyyy HH:mm'}}</td>
+                        <td *ngIf="r.datumKraja > danas && v.idV === r.vikendica">{{r.datumKraja | date:'dd.MM.yyyy HH:mm'}}</td>
+                        <td *ngIf="r.datumKraja > danas && v.idV === r.vikendica">{{v.naziv}}</td>
+                        <td *ngIf="r.datumKraja > danas && v.idV === r.vikendica">{{v.mesto}}</td>
+                        <td class="actions" *ngIf="r.datumKraja > danas && mozeOtkazati(r) && v.idV === r.vikendica">
+                            <button  class="btn-reject">Otkazi</button>
+                        </td>
+                    </tr>
+                </ng-container>
+            </tbody>
+            </table>
+        </div>
+    </section>
+  </main>
+  <main class="main-content" id="app" *ngIf="korisnik.tip === 'turista'">
+    <!-- arhiva rezervacija -->
+    <section class="table-section" *ngIf="!prikaziFormu">
+    <div class="table-container">
+        <h2 class="table-title">Arhiva rezervacija</h2>
+        <table class="user-table">
+        <thead>
+            <tr>
+            <th>Datum pocetka rezervacije</th>
+            <th>Vikendica</th>
+            <th>Komentar</th>
+            <th>Ocena</th>
+            <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let v of vikendice">
+            <tr *ngFor="let r of mojeRezervacije">
+                <td *ngIf="r.datumKraja < danas && v.idV === r.vikendica">{{r.datumPocetka | date:'dd.MM.yyyy HH:mm'}}</td>
+                <td *ngIf="r.datumKraja < danas && v.idV === r.vikendica">{{v.naziv}}</td>
+                <td *ngIf="r.datumKraja < danas && v.idV === r.vikendica && r.komentar">{{r.komentar}}</td>
+                <td *ngIf="r.datumKraja < danas && v.idV === r.vikendica && !r.komentar">-</td>
+                <td *ngIf="r.datumKraja < danas && v.idV === r.vikendica && r.ocena">{{r.ocena}}</td>
+                <td *ngIf="r.datumKraja < danas && v.idV === r.vikendica && !r.ocena">-</td>
+
+                <td *ngIf="!r.komentar && !r.ocena && r.datumKraja < danas && v.idV === r.vikendica">
+                <button class="btn-accept" (click)="otvoriFormu(r)">Ostavi komentar</button>
+                </td>
+            </tr>
+            </ng-container>
+        </tbody>
+        </table>
+    </div>
+    </section>
+
+    <!-- forma za komentar i ocenu -->
+    <section class="table-section" *ngIf="prikaziFormu">
+    <div class="table-container">
+        <h2 class="table-title">Dodaj komentar i ocenu</h2>
+        
+        <form>
+        <label>Komentar:</label>
+        <textarea [(ngModel)]="trenutnaRezervacija.komentar" name="komentar" rows="4" class="comment-box"></textarea>
+        
+        <label>Ocena:</label>
+        <div class="stars">
+            <i *ngFor="let star of [1,2,3,4,5]"
+            class="fa"
+            [ngClass]="{'fa-star': star <= trenutnaRezervacija.ocena, 'fa-star-o': star > trenutnaRezervacija.ocena}"
+            (click)="trenutnaRezervacija.ocena = star"></i>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-reject" (click)="zatvoriFormu()">Zatvori</button>
+            <button type="submit" class="btn-accept" (click)="dodajKomentarOcenu()">Dodaj</button>
+        </div>
+        </form>
+    </div>
+    </section>
+  </main>
+
+  <!-- Glavni sadržaj - VLASNIK -->
+  <main class="main-content" id="app" *ngIf="korisnik.tip === 'vlasnik'">
+    <section class="table-section" *ngIf="!prikaziFormu">
+        <div class="table-container">
+            <h2 class="table-title">Neobradjene rezervacije</h2>
+
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Datum pocetka rezervacije</th>
+                        <th>Datum kraja rezervacije</th>
+                        <th>Vikendica</th>
+                        <th>Mesto</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let v of vikendice">
+                        <tr *ngFor="let r of rezervacije">
+                            <td *ngIf="v.idV === r.vikendica && r.status === 0">{{r.datumPocetka | date:'dd.MM.yyyy HH:mm'}}</td>
+                            <td *ngIf="v.idV === r.vikendica && r.status === 0">{{r.datumKraja | date:'dd.MM.yyyy HH:mm'}}</td>
+                            <td *ngIf="v.idV === r.vikendica && r.status === 0">{{v.naziv}}</td>
+                            <td *ngIf="v.idV === r.vikendica && r.status === 0">{{v.mesto}}</td>
+                            <td class="actions" *ngIf="v.idV === r.vikendica && r.status === 0">
+                                <button  class="btn-accept" *ngIf="v.idV === r.vikendica && r.status === 0" (click)="potvrdiRezervaciju(r)">Potvrdi</button>
+                                <button  class="btn-reject" *ngIf="v.idV === r.vikendica && r.status === 0" (click)="odbijRezervaciju(r)">Odbij</button>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="table-section" *ngIf="prikaziFormu">
+    <div class="table-container">
+        <h2 class="table-title">Dodaj komentar</h2>
+        
+        <form>
+        <label>Komentar:</label>
+        <textarea [(ngModel)]="trenutnaRezervacija.komentar" name="komentar" rows="4" class="comment-box"></textarea>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-accept" (click)="dodajKomentarOcenu()">Dodaj</button>
+        </div>
+        </form>
+    </div>
+    </section>
+  </main>
+
+  <main class="main-content" id="app" *ngIf="korisnik.tip === 'vlasnik'">
+    <full-calendar [options]="calendarOptions"></full-calendar>
+  </main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>

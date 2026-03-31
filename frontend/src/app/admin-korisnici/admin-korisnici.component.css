@@ -1,0 +1,122 @@
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.btn:hover {
+    background: var(--dark-color);
+}
+
+.btn-accept,
+.btn-reject {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-accept {
+  background: #28a745;
+  color: #fff;
+}
+
+.btn-accept:hover {
+  background: #218838;
+}
+
+.btn-reject {
+  background: #dc3545;
+  color: #fff;
+}
+
+.btn-reject:hover {
+  background: #c82333;
+}
+
+input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.btn-logout {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-logout:hover {
+  background: var(--dark-color);
+}
+
+.table-section {
+  width: 100%;
+  margin-top: 2rem;
+  clear: both; 
+}
+
+.table-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.table-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--dark-color);
+  font-size: 1.8rem;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  table-layout: auto;
+  margin: 0 auto; 
+}
+
+.user-table thead {
+  background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+  color: #fff;
+}
+
+.user-table th,
+.user-table td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.user-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+.user-table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.user-table td i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}

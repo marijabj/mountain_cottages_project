@@ -1,0 +1,12 @@
+.btn-logout {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-logout:hover {
+  background: var(--dark-color);
+}

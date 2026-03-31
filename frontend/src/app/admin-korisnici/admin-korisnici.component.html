@@ -1,0 +1,91 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+        <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+        <div class="nav-links">
+            <a routerLink="/admin">Zahtevi</a>
+            <a routerLink="/admin-korisnici">Korisnici</a>
+            <a routerLink="/admin-vikendice">Vikendice</a>
+            <a routerLink="/promena-lozinke">Lozinka</a>
+            <button (click)="logout()" class="btn-logout">Odjavi se</button>
+        </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- Glavni sadrzaj -->
+  <main class="main-content">
+    <section class="table-section">
+        <div class="table-container">
+            <h2 class="table-title">Korisnici</h2>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                    <th>Korisnicko ime</th>
+                    <th>Ime</th>
+                    <th>Prezime</th>
+                    <th>Mejl</th>
+                    <th>Adresa</th>
+                    <th>Telefon</th>
+                    <th>Broj kartice</th>
+                    <th>Status</th>
+                    <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let k of korisnici">
+                        <td><input type="text" value="{{k.korIme}}" name="korIme" [(ngModel)]="k.korIme"><button (click)="updateKorIme(k.idK, k.korIme)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{k.ime}}" name="ime" [(ngModel)]="k.ime"><button (click)="updateIme(k.idK, k.ime)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{k.prezime}}" name="prezime" [(ngModel)]="k.prezime"><button (click)="updatePrezime(k.idK, k.prezime)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{k.mejl}}" name="mejl" [(ngModel)]="k.mejl"><button (click)="updateMejl(k.idK, k.mejl)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{k.adresa}}" name="adresa" [(ngModel)]="k.adresa"><button (click)="updateAdresa(k.idK, k.adresa)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{k.telefon}}" name="telefon" [(ngModel)]="k.telefon"><button (click)="updateTelefon(k.idK, k.telefon)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{k.brKartice}}" name="brKartice" [(ngModel)]="k.brKartice"><button (click)="updateBrKartice(k.idK, k.brKartice)" class="btn-accept">Azuriraj</button></td>
+                        <td *ngIf="k.status === 0">neodobren</td> <td *ngIf="k.status === 1">odobren</td> <td *ngIf="k.status === 2">odbijen/deaktiviran</td>
+                        <td class="actions">
+                            <button *ngIf="k.status != 2" (click)="deaktivirajKor(k.idK)" class="btn-reject">Deaktiviraj</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>

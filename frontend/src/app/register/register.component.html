@@ -1,0 +1,170 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+          <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+          <div class="nav-links">
+              <a routerLink="/">Početna</a>
+              <a routerLink="/login">Prijava</a>
+              <a routerLink="/register">Registracija</a>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija (zajednička za sve stranice) -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- Glavni sadržaj - ovde će se učitavati komponente -->
+  <main class="main-content" id="app">
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-form">
+                <h2>Registracija</h2>
+                <form id="registerForm" #registerForm="ngForm" (ngSubmit)="register()" novalidate>
+
+                    <div class="form-group">
+                        <label for="korIme">Korisnicko ime:</label>
+                        <input type="text" name="korIme" [(ngModel)]="korisnik.korIme" required #korIme="ngModel">
+                        <div class="error" *ngIf="korIme.invalid && korIme.touched">
+                            <small>Korisnicko ime je obavezno.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lozinka">Lozinka:</label>
+                        <input type="password" name="lozinka" [(ngModel)]="korisnik.lozinka" required
+                        pattern="^(?=[A-Za-z])(?=.*[A-Z])(?=(?:.*[a-z]){3,})(?=.*\d)(?=.*[^A-Za-z0-9]).{6,10}$"
+                        #lozinka="ngModel">
+                        <div class="error" *ngIf="lozinka.invalid && lozinka.touched">
+                            <small *ngIf="lozinka.errors?.['required']">Lozinka je obavezna.</small>
+                            <small *ngIf="lozinka.errors?.['pattern']">
+                                Lozinka mora imati 6-10 karaktera, poceti slovom, imati bar jedno veliko, tri mala slova, jedan broj i specijalni karakter.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ime">Ime:</label>
+                        <input type="text" name="ime" [(ngModel)]="korisnik.ime" #ime="ngModel" required>
+                        <div class="error" *ngIf="ime.invalid && ime.touched">
+                            <small>Ime je obavezno.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prezime">Prezime: </label>
+                        <input type="text" name="prezime" [(ngModel)]="korisnik.prezime" #prezime="ngModel" required>
+                        <div class="error" *ngIf="prezime.invalid && prezime.touched">
+                            <small>Prezime je obavezno.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pol">Pol: </label>
+                    </div>
+                    <div class="form-group">
+                        Muski <input type="radio" name="pol" [(ngModel)]="korisnik.pol" #pol="ngModel" value="muski">
+                        Zenski <input type="radio" name="pol" [(ngModel)]="korisnik.pol" #pol="ngModel" value="zenski">
+                        <div class="error" *ngIf="pol.invalid && pol.touched">
+                            <small>Pol je obavezan.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresa">Adresa: </label>
+                        <input type="text" name="adresa" [(ngModel)]="korisnik.adresa" #adresa="ngModel" required>
+                        <div class="error" *ngIf="adresa.invalid && adresa.touched">
+                            <small>Adresa je obavezna.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefon">Telefon: </label>
+                        <input type="text" name="telefon" [(ngModel)]="korisnik.telefon" #telefon="ngModel" required>
+                        <div class="error" *ngIf="telefon.invalid && telefon.touched">
+                            <small>Telefon je obavezan.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mejl">Email: </label>
+                        <input type="text" name="mejl" [(ngModel)]="korisnik.mejl" #mejl="ngModel" required>
+                        <div class="error" *ngIf="mejl.invalid && mejl.touched">
+                            <small *ngIf="mejl.errors?.['required']">Email je obavezan.</small>
+                            <small *ngIf="mejl.errors?.['email']">Email nije validan.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brKartice">Broj kartice: </label>
+                        <input type="text" name="brKartice" [(ngModel)]="korisnik.brKartice" #brKartice="ngModel" required>
+                        <div class="error" *ngIf="brKartice.invalid && brKartice.touched">
+                            <small *ngIf="brKartice.errors?.['required']">Broj kartice je obavezan.</small>
+                            <small *ngIf="brKartice.errors?.['pattern']">Unesite validan broj kartice.</small>
+                        </div>
+                        <br/>
+                        <img *ngIf="getCardType() === 'diners'" src="/assets/images/diners.png">
+                        <img *ngIf="getCardType() === 'master'" src="/assets/images/mastercard.png">
+                        <img *ngIf="getCardType() === 'visa'" src="/assets/images/visa.svg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tip">Tip korisnika: </label>
+                        <select name="tip" [(ngModel)]="korisnik.tip" #tip="ngModel" required>
+                            <option value="" disabled selected>-- Izaberi tip korisnika --</option>
+                            <option name="turista" value="turista">Turista</option>
+                            <option name="vlasnik" value="vlasnik">Vlasnik</option>
+                        </select>
+                        <div class="error" *ngIf="tip.invalid && tip.touched">
+                            <small>Tip korisnika je obavezan.</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tip">Tip korisnika: </label>
+                        <input type="file" accept=".jpg, .jpeg, .png" (change)="onFileSelected($event)"/>
+                    </div>
+
+                    <button (click)="register()" [disabled]="registerForm.invalid" class="btn btn-primary">Registruj se</button>
+                    <span style="color: red;">{{poruka}}</span>
+                </form>
+                <p class="auth-switch">Već imate nalog? <a routerLink="/login">Prijavi se</a></p>
+            </div>
+        </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>

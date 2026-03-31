@@ -1,0 +1,295 @@
+main.main-content {
+  display: block;     /* da ne budu u grid/flex layoutu */
+  width: 100%;
+}
+
+/* Statistika */
+.stats-section {
+  width: 100%;
+  margin-bottom: 3rem; /* Povećan razmak ispod kartica */
+}
+
+.stats-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.stats-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--primary-color);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem; /* Povećan razmak ispod kartica */
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--dark-color);
+  margin-bottom: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Tabela - ispod statistike */
+.table-section {
+  width: 100%;
+  margin-top: 2rem;
+  clear: both;
+}
+
+.table-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.table-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--dark-color);
+  font-size: 1.8rem;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  table-layout: auto;
+  margin: 0 auto; /* Centriranje tabele */
+}
+
+/* Gradijent zaglavlja */
+.user-table thead {
+  background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+  color: #fff;
+}
+
+.user-table th,
+.user-table td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+/* Hover sa senkom i scale efektom */
+.user-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.user-table tbody tr:hover {
+  background: #f9f9f9;
+  transform: scale(1.01);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Zaobljene ivice samo na ćoškovima */
+.user-table thead th:first-child {
+  border-top-left-radius: 12px;
+}
+.user-table thead th:last-child {
+  border-top-right-radius: 12px;
+}
+
+/* Ikonica pored imena vikendice */
+.user-table td i {
+  margin-right: 8px;
+  color: var(--primary-color);
+}
+
+/* Responsivnost za tabelu */
+@media (max-width: 768px) {
+  .user-table {
+    border-radius: 8px;
+  }
+  
+  .user-table th,
+  .user-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+}
+
+.stats-section, .table-section {
+  float: none;
+  display: block;
+  width: 100%;
+}
+
+/* sort, search */
+.sorting-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.sorting-section, .search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 150px;
+}
+
+.sorting-section label, .search-section label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 0.9rem;
+}
+
+.sorting-section select, .search-section input {
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 0.9rem;
+  min-width: 120px;
+}
+
+.search-section input {
+  padding: 0.6rem 0.8rem;
+}
+
+.sort-btn, .search-btn, .reset-btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 0.9rem;
+  align-self: flex-end;
+}
+
+.sort-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.search-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.sort-btn:hover {
+  background-color: var(--dark-color);
+}
+
+.search-btn:hover {
+  background-color: var(--dark-color);
+}
+
+.user-table th {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.user-table th:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.sort-icon {
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1024px) {
+  .sorting-controls {
+    gap: 1rem;
+  }
+  
+  .sorting-section, .search-section {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sorting-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .sorting-section, .search-section {
+    width: 100%;
+  }
+  
+  .sort-btn, .search-btn {
+    align-self: stretch;
+    margin-top: 0.5rem;
+  }
+}
+
+.stats-section {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.table-section {
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

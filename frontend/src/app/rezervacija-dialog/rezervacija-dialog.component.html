@@ -1,0 +1,15 @@
+<h2 mat-dialog-title class="dialog-header">
+  Rezervacija
+  <button mat-icon-button (click)="zatvori()" class="close-btn">
+    <mat-icon>X</mat-icon>
+  </button>
+</h2>
+<mat-dialog-content>
+  <p><strong>Vikendica:</strong> {{ data.rezervacija.title }}</p>
+  <p><strong>Početak:</strong> {{ data.rezervacija.start | date:'dd.MM.yyyy HH:mm' }}</p>
+  <p><strong>Kraj:</strong> {{ data.rezervacija.end | date:'dd.MM.yyyy HH:mm' }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button *ngIf="data.rezervacija.status === 0" mat-button color="warn" (click)="odbij()">Odbij</button>
+  <button *ngIf="data.rezervacija.status === 0" mat-button color="primary" (click)="potvrdi()">Potvrdi</button>
+</mat-dialog-actions>

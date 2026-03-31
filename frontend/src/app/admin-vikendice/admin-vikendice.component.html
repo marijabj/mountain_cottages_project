@@ -1,0 +1,92 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+          <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+          <div class="nav-links">
+              <a routerLink="/admin">Zahtevi</a>
+              <a routerLink="/admin-korisnici">Korisnici</a>
+              <a routerLink="/admin-vikendice">Vikendice</a>
+              <a routerLink="/promena-lozinke">Lozinka</a>
+              <button (click)="logout()" class="btn-logout">Odjavi se</button>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija  -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- Glavni sadrzaj -->
+  <main class="main-content">
+    <section class="table-section">
+        <div class="table-container">
+            <h2 class="table-title">Vikendice</h2>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                    <th>Vikendica</th>
+                    <th>Mesto</th>
+                    <th>Vlasnik</th>
+                    <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let k of korisnici">
+                        <tr *ngFor="let v of vikendice">
+                            <td *ngIf="k.idK == v.vlasnik" 
+                                [ngStyle]="{ 'background-color': vikendiceBlok.includes(v) ? '#dc3545' : 'white',
+                                'color': vikendiceBlok.includes(v) ? 'white' : 'black' }">{{v.naziv}}</td>
+                            <td *ngIf="k.idK == v.vlasnik" 
+                                [ngStyle]="{ 'background-color': vikendiceBlok.includes(v) ? '#dc3545' : 'white',
+                                'color': vikendiceBlok.includes(v) ? 'white' : 'black' }">{{v.mesto}}</td>
+                            <td *ngIf="k.idK == v.vlasnik" 
+                                [ngStyle]="{ 'background-color': vikendiceBlok.includes(v) ? '#dc3545' : 'white',
+                                'color': vikendiceBlok.includes(v) ? 'white' : 'black' }">{{k.ime}} {{k.prezime}}</td>
+                            <td class="actions" *ngIf="vikendiceBlok.includes(v) && k.idK == v.vlasnik && !blokiraneVikendice.includes(v)">
+                                <button (click)="blokirajVikendicu(v.idV)" class="btn-reject">Blokiraj</button>
+                            </td>
+                            <td class="actions" *ngIf="blokiraneVikendice.includes(v) && k.idK == v.vlasnik" style="color: #dc3545;">
+                                blokirana
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </table>
+        </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>

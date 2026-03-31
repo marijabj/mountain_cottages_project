@@ -1,0 +1,324 @@
+/* Osnovni stilovi za centriranje */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Kartica vikendice */
+.cottage-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  max-width: 800px;
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.cottage-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cottage-title {
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+  font-size: 2rem;
+}
+
+.profile-image-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1rem;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #f0f0f0;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+.location::before {
+  content: "📍"; 
+  font-size: 1.2rem;
+}
+
+.profile-details {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+  gap: 0.5rem;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #444;
+  min-width: 150px; 
+}
+
+.detail-value {
+  flex: 1;
+  color: #333;
+}
+
+.pricing {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+
+.price-card {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.price-card.summer {
+  border-left: 4px solid #f39c12;
+}
+
+.price-card.winter {
+  border-left: 4px solid #3498db;
+}
+
+.price-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+
+.price-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.price-period {
+  font-size: 0.8rem;
+  color: #7f8c8d;
+}
+
+/* Stil za usluge */
+.amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.amenity-tag {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Galerija vikendice - centrirana */
+.gallery {
+  margin-top: 2rem;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.gallery-main {
+  width: 100%;
+  max-height: 400px;
+  margin-bottom: 1rem;
+}
+
+.gallery-main img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.gallery-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gallery-thumbnails img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.gallery-thumbnails img:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.gallery-thumbnails img.active {
+  border: 3px solid #3a5a40;
+  opacity: 1;
+}
+
+/* Forma za rezervaciju - centrirana */
+.rezervacija-container {
+  margin-top: 2rem;
+  padding: 2rem;
+  border-radius: 10px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 800px;
+  width: 100%;
+}
+
+.step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step-form h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.step-form label {
+  font-weight: 600;
+  color: #444;
+}
+
+.step-form input, .step-form textarea, .step-form select {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.step-form button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  background: #3a5a40;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 1rem;
+}
+
+.step-form button:hover {
+  background: #2f4632;
+}
+
+/* Dugmad za navigaciju kroz korake */
+.step-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.step-buttons button:first-child {
+  background: #6c757d;
+}
+
+.step-buttons button:first-child:hover {
+  background: #5a6268;
+}
+
+/* Responsivnost */
+@media (max-width: 768px) {
+  .cottage-card,
+  .gallery,
+  .rezervacija-container {
+    max-width: 95%;
+    padding: 1rem;
+  }
+  
+  .pricing {
+    flex-direction: column;
+  }
+  
+  .detail-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .detail-label {
+    min-width: unset;
+  }
+  
+  .gallery-thumbnails img {
+    width: 100px;
+    height: 70px;
+  }
+}
+
+.btn-logout {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-logout:hover {
+  background: var(--dark-color);
+}
+
+.map-container {
+  height: 400px;
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.comments-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comments-list li {
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 5px;
+  font-style: italic;
+}
+

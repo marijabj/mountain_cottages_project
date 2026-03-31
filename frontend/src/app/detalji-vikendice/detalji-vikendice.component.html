@@ -1,0 +1,196 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+          <div class="logo-container">
+            <a routerLink="/"><img src="/assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+          <div class="nav-links">
+              <a routerLink="/profil">Profil</a>
+              <a routerLink="/vikendice">Vikendice</a>
+              <a routerLink="/rezervacije">Rezervacije</a>
+              <a routerLink="/promena-lozinke">Promena lozinke</a>
+              <button (click)="logout()" class="btn-logout">Odjavi se</button>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija (zajednička za sve stranice) -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- Glavni sadržaj - ovde će se učitavati komponente -->
+  <main class="main-content" id="app">
+    <div class="cottage-card">
+        <div class="cottage-header">
+            <h2 class="cottage-title">{{vikendica.naziv}}</h2>
+            <div class="location">{{vikendica.mesto}}</div>
+        </div>
+
+        <div class="profile-details">
+            <div class="detail-row">
+                <span class="detail-label">Naziv vikendice:</span>
+                <span class="detail-value">{{vikendica.naziv}}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Mesto:</span>
+                <span class="detail-value">{{vikendica.mesto}}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Usluge:</span>
+                <span class="detail-value">
+                    <div class="amenities">
+                    <span class="amenity-tag" *ngFor="let u of usluge">{{u}}</span>
+                    </div>
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Cenovnik noćenja:</span>
+                <span class="detail-value">
+                    <div class="pricing">
+                    <div class="price-card summer">
+                        <div class="price-label">Letnja cena</div>
+                        <div class="price-amount">{{vikendica.letnjaCena}} RSD</div>
+                        <div class="price-period">po noćenju</div>
+                    </div>
+                    <div class="price-card winter">
+                        <div class="price-label">Zimska cena</div>
+                        <div class="price-amount">{{vikendica.zimskaCena}} RSD</div>
+                        <div class="price-period">po noćenju</div>
+                    </div>
+                    </div>
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Telefon:</span>
+                <span class="detail-value">{{vikendica.telefon}}</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Komentari:</span>
+                <span class="detail-value">
+                    <ul class="comments-list">
+                    <li *ngFor="let kom of komentari">"{{kom.komentar}}" - {{kom.korisnik}}</li>
+                    </ul>
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Ocena:</span>
+                <span class="detail-label">{{ocena | number:'1.1-1'}}</span> (
+                <span class="stars">
+                    <ng-container *ngFor="let s of [1,2,3,4,5]; let i = index">
+                    <i class="fa" 
+                        [ngClass]="
+                        (i + 1 <= ocena) ? 'fa-star' : 
+                        (i + 1 - 0.5 <= ocena) ? 'fa-star-half-o' : 
+                        'fa-star-o'">
+                    </i>
+                    </ng-container>
+                </span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- galerija vikendice -->
+    <div class="gallery" *ngIf="vikendica.slike.length != 0">
+        <div class="gallery-main">
+            <img [src]="'http://localhost:4000/uploads/' + selectedImage" alt="Glavna slika vikendice">
+        </div>
+
+        <div class="gallery-thumbnails">
+            <img 
+            *ngFor="let img of vikendica.slike" 
+            [src]="'http://localhost:4000/uploads/' + img"
+            (click)="selectImage(img)" 
+            [class.active]="img === selectedImage"
+            alt="Slika vikendice">
+        </div>
+    </div>
+
+    <!-- mapa -->
+    <div id="map" class="map-container"></div>
+
+    <div class="rezervacija-container">
+
+        <!-- STEP 1 -->
+        <div *ngIf="step === 1" class="step-form">
+            <h2>Rezervacija</h2>
+            <h3>Korak 1: Unos podataka</h3>
+
+            <label>Datum početka:</label>
+            <input type="datetime-local" [(ngModel)]="rez.datumPocetka" required />
+
+            <label>Datum kraja:</label>
+            <input type="datetime-local" [(ngModel)]="rez.datumKraja" required />
+
+            <label>Broj odraslih:</label>
+            <input type="number" [(ngModel)]="rez.brojOdraslih" min="1" required />
+
+            <label>Broj dece:</label>
+            <input type="number" [(ngModel)]="rez.brojDece" min="0" />
+
+            <button (click)="nextStep()">Dalje</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div *ngIf="step === 2" class="step-form">
+            <h2>Rezervacija</h2>
+            <h3>Korak 2: Potvrda i plaćanje</h3>
+
+            <p><strong>Vikendica:</strong> {{ rez.vikendica }}</p>
+            <p><strong>Datum početka:</strong> {{ rez.datumPocetka | date:'dd.MM.yyyy HH:mm' }}</p>
+            <p><strong>Datum kraja:</strong> {{ rez.datumKraja | date:'dd.MM.yyyy HH:mm' }}</p>
+            <p><strong>Broj odraslih:</strong> {{ rez.brojOdraslih }}</p>
+            <p><strong>Broj dece:</strong> {{ rez.brojDece }}</p>
+
+            <label>Broj kartice:</label>
+            <input type="text" [(ngModel)]="brojKartice" maxlength="16" />
+
+            <label>Dodatni zahtevi (opciono):</label>
+            <textarea [(ngModel)]="rez.dodatniZahtevi" maxlength="500"></textarea>
+
+            <p><strong>Cena:</strong> {{ ukupnaCena }} RSD</p>
+
+            <button (click)="step = 1">Nazad</button>
+            <button (click)="potvrdiRezervaciju()">Potvrdi</button>
+        </div>
+    </div>
+
+</main>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>

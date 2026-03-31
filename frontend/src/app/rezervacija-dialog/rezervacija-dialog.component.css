@@ -1,0 +1,51 @@
+.dialog-header {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+}
+
+.close-btn mat-icon {
+    color: var(--dark-color);
+}
+
+.dialog-content {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    padding: 1rem 0;
+}
+
+.dialog-content p {
+    margin-bottom: 0.5rem;
+}
+
+.dialog-actions {
+    padding-top: 1rem;
+}
+
+.dialog-actions button[color="primary"] {
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.dialog-actions button[color="primary"]:hover {
+    background-color: var(--dark-color);
+}
+
+.dialog-actions button[color="warn"] {
+    background-color: #e57373;
+    color: var(--white);
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.dialog-actions button[color="warn"]:hover {
+    background-color: #d32f2f;
+}

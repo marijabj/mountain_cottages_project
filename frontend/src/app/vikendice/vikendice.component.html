@@ -1,0 +1,234 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+          <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+          <div class="nav-links">
+              <a routerLink="/profil">Profil</a>
+              <a routerLink="/vikendice" *ngIf="korisnik.tip === 'turista'">Vikendice</a>
+              <a routerLink="/vikendice" *ngIf="korisnik.tip === 'vlasnik'">Moje vikendice</a>
+              <a routerLink="/rezervacije">Rezervacije</a>
+              <a routerLink="/statistika" *ngIf="korisnik.tip === 'vlasnik'">Statistika</a>
+              <a routerLink="/promena-lozinke">Promena lozinke</a>
+              <button (click)="logout()" class="btn-logout">Odjavi se</button>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija (zajednička za sve stranice) -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- TURISTA -->
+  <main class="main-content" id="app" *ngIf="korisnik.tip === 'turista'">
+    <section class="table-section">
+        <div class="table-container">
+            <h2 class="table-title">Vikendice</h2>
+            <div class="sorting-controls">
+                <div class="sorting-section">
+                    <label for="sort-column">Sortiraj po:</label>
+                    <select id="sort-column" [(ngModel)]="sortKolona">
+                    <option value="naziv">Naziv</option>
+                    <option value="mesto">Mesto</option>
+                    <option value="letnjaCena">Letnja cena</option>
+                    <option value="zimskaCena">Zimska cena</option>
+                    </select>
+                </div>
+                
+                <div class="sorting-section">
+                    <label for="sort-direction">Nacin sortiranja:</label>
+                    <select id="sort-direction" [(ngModel)]="sortVrsta">
+                    <option value="neopadajuce">Neopadajuce</option>
+                    <option value="nerastuce">Nerastuce</option>
+                    </select>
+                </div>
+                
+                <button class="sort-btn" (click)="sortiraj()">Sortiraj</button>
+
+                <div class="search-section">
+                    <label for="search-naziv">Pretraga po nazivu:</label>
+                    <input id="search-naziv" type="text" [(ngModel)]="searchNaziv" 
+                        placeholder="Unesi naziv vikendice">
+                </div>
+                
+                <div class="search-section">
+                    <label for="search-mesto">Pretraga po mestu:</label>
+                    <input id="search-mesto" type="text" [(ngModel)]="searchMesto" placeholder="Unesi mesto">
+                </div>
+                
+                <button class="search-btn" (click)="pretrazi()">Pretraži</button>
+
+            </div>
+
+            <table class="user-table">
+                <thead>
+                <tr>
+                <th>Vikendica</th>
+                <th>Mesto</th>
+                <th>Usluge</th>
+                <th>Zimska cena (RSD)</th>
+                <th>Letnja cena (RSD)</th>
+                <th>Ocena</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let v of vikendice">
+                    <td><a routerLink="/detalji-vikendice/{{v.naziv}}">{{v.naziv}}</a></td>
+                    <td>{{v.mesto}}</td>
+                    <td>{{v.usluge}}</td>
+                    <td>{{v.zimskaCena}}</td>
+                    <td>{{v.letnjaCena}}</td>
+                    <td>
+                        <span>{{prosecnaOcena(v.idV) | number:'1.1-1'}}</span> (
+                        <span class="stars">
+                            <ng-container *ngFor="let s of [1,2,3,4,5]; let i = index">
+                            <i class="fa" 
+                                [ngClass]="
+                                (i + 1 <= prosecnaOcena(v.idV)) ? 'fa-star' : 
+                                (i + 1 - 0.5 <= prosecnaOcena(v.idV)) ? 'fa-star-half-o' : 
+                                'fa-star-o'">
+                            </i>
+                            </ng-container>
+                        </span>)
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+    </section>
+  </main>
+
+  <!-- VLASNIK -->
+  <main class="main-content" id="app" *ngIf="korisnik.tip === 'vlasnik'">
+    <section class="table-section">
+        <div class="table-container">
+            <h2 class="table-title">Moje vikendice</h2>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Naziv</th>
+                        <th>Mesto</th>
+                        <th>Usluge</th>
+                        <th>Letnja cena</th>
+                        <th>Zimska cena</th>
+                        <th>Telefon</th>
+                        <th>Geografska sirina</th>
+                        <th>Geografska duzina</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let v of mojeVikendice">
+                        <td><input type="text" value="{{v.naziv}}" name="naziv" [(ngModel)]="v.naziv"><button (click)="updateNaziv(v.idV, v.naziv)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{v.mesto}}" name="mesto" [(ngModel)]="v.mesto"><button (click)="updateMesto(v.idV, v.mesto)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{v.usluge}}" name="usluge" [(ngModel)]="v.usluge"><button (click)="updateUsluge(v.idV, v.usluge)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="number" value="{{v.letnjaCena}}" name="letnjaCena" [(ngModel)]="v.letnjaCena"><button (click)="updateLetnjaCena(v.idV, v.letnjaCena)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="number" value="{{v.zimskaCena}}" name="zimskaCena" [(ngModel)]="v.zimskaCena"><button (click)="updateZimskaCena(v.idV, v.zimskaCena)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="text" value="{{v.telefon}}" name="telefon" [(ngModel)]="v.telefon"><button (click)="updateTelefon(v.idV, v.telefon)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="number" value="{{v.koordSirina}}" name="koordSirina" [(ngModel)]="v.koordSirina"><button (click)="updateSirina(v.idV, v.koordSirina)" class="btn-accept">Azuriraj</button></td>
+                        <td><input type="number" value="{{v.koordDuzina}}" name="koordDuzina" [(ngModel)]="v.koordDuzina"><button (click)="updateDuzina(v.idV, v.koordDuzina)" class="btn-accept">Azuriraj</button></td>
+                        <td class="actions">
+                            <button (click)="obrisiVikendicu(v.idV)" class="btn-reject">Obrisi</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+  </main>
+
+<main class="main-content" id="app" *ngIf="korisnik.tip === 'vlasnik'">
+    <div class="containerVikendica d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="auth-form">
+            <h2>Dodaj vikendicu</h2>
+            <form id="vikendicaForm">
+                <div class="form-group">
+                    <label for="nazivV">Naziv vikendice:</label>
+                    <input type="text" name="nazivV" [(ngModel)]="vikendica.naziv" required>
+                </div>
+                <div class="form-group">
+                    <label for="mestoV">Mesto:</label>
+                    <input type="text" name="mestoV" [(ngModel)]="vikendica.mesto" required>
+                </div>
+                <div class="form-group">
+                    <label for="uslugeV">Usluge:</label>
+                    <textarea rows="4" cols="50" name="uslugeV" [(ngModel)]="vikendica.usluge" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="cenovnik">Cenovnik nocenja:</label>
+                </div>
+                <div class="form-group">
+                    <label for="letnjaCena">Letnja cena:</label>
+                    <input type="number" min="0" name="letnjaCena" [(ngModel)]="vikendica.letnjaCena" required>
+                </div>
+                <div class="form-group">
+                    <label for="zimskaCena">Zimska cena:</label>
+                    <input type="number" min="0" name="zimskaCena" [(ngModel)]="vikendica.zimskaCena" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefonV">Telefon:</label>
+                    <input type="text" name="telefonV" [(ngModel)]="vikendica.telefon" required>
+                </div>
+                <div class="form-group">
+                    <label for="koordinate">Koordinate:</label>
+                </div>
+                <div class="form-group">
+                    <label for="sirina">Geografska sirina:</label>
+                    <input type="number" min="0" name="sirina" [(ngModel)]="vikendica.koordSirina" required>
+                </div>
+                <div class="form-group">
+                    <label for="duzina">Geografska duzina:</label>
+                    <input type="number" min="0" name="duzina" [(ngModel)]="vikendica.koordDuzina" required>
+                </div>
+
+                <!-- JSON fajl -->
+                <div class="form-group">
+                    <label for="jsonFile">JSON fajl (opciono):</label>
+                    <input type="file" id="jsonFile" accept=".json" (change)="onJsonSelected($event)">
+                </div>
+
+                <div class="form-group">
+                    <label for="slike">Dodaj slike vikendice:</label>
+                    <input type="file" id="slike" (change)="onFileSelected($event)" multiple>
+                </div>
+
+                <button (click)="dodajVikendicu()" class="btn btn-primary">Dodaj</button>
+                <span style="color: red;">{{poruka}}</span>
+            </form>
+        </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>

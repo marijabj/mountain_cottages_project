@@ -1,0 +1,130 @@
+<!-- Navigacija -->
+  <nav class="navbar">
+      <div class="container">
+          <div class="logo-container">
+            <a routerLink="/"><img src="assets/images/logo_vikend.png" alt="Planinske Vikendice Logo" class="logo-img"></a>
+        </div>
+          <div class="nav-links">
+              <a routerLink="/profil">Profil</a>
+              <a routerLink="/vikendice" *ngIf="korisnik.tip === 'turista'">Vikendice</a>
+              <a routerLink="/vikendice" *ngIf="korisnik.tip === 'vlasnik'">Moje vikendice</a>
+              <a routerLink="/rezervacije">Rezervacije</a>
+              <a routerLink="/statistika" *ngIf="korisnik.tip === 'vlasnik'">Statistika</a>
+              <a routerLink="/promena-lozinke">Promena lozinke</a>
+              <button (click)="logout()" class="btn-logout">Odjavi se</button>
+          </div>
+      </div>
+  </nav>
+
+  <!-- Hero sekcija (zajednička za sve stranice) -->
+  <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <h1>Planinske Vikendice</h1>
+          <p class="hero-subtitle">Pronađite savršeno utočište u prirodi</p>
+      </div>
+  </header>
+
+  <!-- Glavni sadržaj - ovde će se učitavati komponente -->
+  <main class="main-content" id="app">
+    <div class="profile-card">
+        <div class="profile-header">
+      <div class="profile-image-section">
+        <div class="profile-image-container">
+          <img [src]=slikaUrl alt="Profilna slika" class="profile-image">
+          
+          <div class="image-edit-overlay" (click)="triggerImageUpload()">
+            <i class="fas fa-camera"></i>
+          </div>
+          
+          <input type="file" #fileInput style="display: none;" (change)="handleImageUpload($event)" accept="image/*">
+        </div>
+        
+        <button class="image-update-btn" (click)="triggerImageUpload()">
+          <i class="fas fa-camera"></i> Ažuriraj profilnu sliku
+        </button>
+      </div>
+
+      <h2>{{korisnik.ime}} {{korisnik.prezime}}</h2>
+      <p class="user-role">{{korisnik.tip}}</p>
+    </div>
+
+        <div class="profile-details">
+            <div class="detail-row">
+                <span class="detail-label">Ime:</span>
+                <input type="text" value="{{korisnik.ime}}" name="ime" [(ngModel)]="korisnik.ime">
+                <button (click)="updateIme()" class="edit-btn">
+                    <i class="fas fa-edit"></i> Azuriraj
+                </button>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Prezime:</span>
+                <input type="text" value="{{korisnik.prezime}}" name="prezime" [(ngModel)]="korisnik.prezime">
+                <button (click)="updatePrezime()" class="edit-btn">
+                    <i class="fas fa-edit"></i> Azuriraj
+                </button>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Email:</span>
+                <input type="text" value="{{korisnik.mejl}}" name="mejl" [(ngModel)]="korisnik.mejl">
+                <button (click)="updateMejl()" class="edit-btn">
+                    <i class="fas fa-edit"></i> Azuriraj
+                </button>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Adresa:</span>
+                <input type="text" value="{{korisnik.adresa}}" name="adresa" [(ngModel)]="korisnik.adresa">
+                <button (click)="updateAdresa()" class="edit-btn">
+                    <i class="fas fa-edit"></i> Azuriraj
+                </button>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Telefon:</span>
+                <input type="text" value="{{korisnik.telefon}}" name="telefon" [(ngModel)]="korisnik.telefon">
+                <button (click)="updateTelefon()" class="edit-btn">
+                    <i class="fas fa-edit"></i> Azuriraj
+                </button>
+            </div>
+
+            <div class="detail-row" *ngIf="korisnik.tip === 'turista'">
+                <span class="detail-label">Broj kartice:</span>
+                <input type="text" value="{{korisnik.brKartice}}" name="brKartice" [(ngModel)]="korisnik.brKartice">
+                <button (click)="updateBrKartice()" class="edit-btn">
+                    <i class="fas fa-edit"></i> Azuriraj
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+  <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Planinske Vikendice</h3>
+                <p>Najbolji izbor planinskih vikendica u Srbiji</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>info&#64;planinskevikendice.rs</p>
+                <p>+381 60 123 4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>Pratite nas</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Planinske Vikendice</p>
+        </div>
+    </footer>
+
+  <script src="app.js"></script>
